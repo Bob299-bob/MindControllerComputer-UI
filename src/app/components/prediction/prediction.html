@@ -1,0 +1,89 @@
+<section class="prediction-page">
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <h1>AI Prediction</h1>
+    <p>Classify recorded EEG patterns using the trained AI model.</p>
+  </div>
+
+  <!-- Sample Selection -->
+  <div class="prediction-card">
+    <label for="sample">Select EEG Sample</label>
+
+    <select id="sample" [value]="sampleIndex" (change)="changeSample($any($event.target).value)">
+      <option *ngFor="let item of [].constructor(totalSamples); let i = index" [value]="i">
+        Sample {{ i }}
+      </option>
+    </select>
+
+    <button (click)="runPrediction()" [disabled]="loading">
+      {{ loading ? 'Predicting...' : 'Run AI Prediction' }}
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Prediction Result -->
+  <div class="result-card" *ngIf="prediction">
+    <h2>Prediction Result</h2>
+
+    <div class="result-grid">
+      <div class="result-item">
+        <span>AI Prediction</span>
+        <strong>{{ prediction }} Hand</strong>
+      </div>
+
+      <div class="result-item">
+        <span>Actual Label</span>
+        <strong>{{ actualLabel }} Hand</strong>
+      </div>
+    </div>
+
+    <div
+      class="accuracy-result"
+      [class.correct]="isCorrect === true"
+      [class.incorrect]="isCorrect === false"
+    >
+      {{ isCorrect ? 'Correct Prediction' : 'Incorrect Prediction' }}
+    </div>
+  </div>
+
+  <!-- Movement Simulation -->
+  <div class="simulation-card">
+    <h2>Movement Simulation</h2>
+
+    <p>Simulate object movement based on the AI prediction.</p>
+
+    <button (click)="simulateMovement()" [disabled]="!prediction || loading">
+      Simulate Movement
+    </button>
+
+    <div class="simulation-area">
+      <div class="moving-object" [style.left.%]="objectPosition"></div>
+    </div>
+
+    <p class="movement-text" *ngIf="movement">
+      {{ movement }}
+    </p>
+
+    <p class="simulation-note">
+      This is a visual demonstration only. It does not control the actual computer mouse or any
+      external device.
+    </p>
+  </div>
+
+  <!-- Project Information -->
+  <div class="information-card">
+    <h2>How does this work?</h2>
+
+    <p>
+      The selected recorded EEG sample is sent to the FastAPI backend. The backend loads the trained
+      CSP and LDA model and predicts whether the EEG pattern belongs to the Left or Right hand
+      class.
+    </p>
+
+    <p>The actual label is provided by the dataset and is displayed for comparison.</p>
+  </div>
+</section>

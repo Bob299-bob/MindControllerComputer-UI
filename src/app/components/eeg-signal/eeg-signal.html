@@ -1,0 +1,54 @@
+<section class="signal-page">
+  <div class="page-heading">
+    <div>
+      <h1>EEG Signal Viewer</h1>
+      <p>Visualize recorded EEG signals from different channels.</p>
+    </div>
+  </div>
+
+  <div class="control-card">
+    <label for="sample">Select EEG Sample</label>
+
+    <select id="sample" [value]="sampleIndex" (change)="changeSample($any($event.target).value)">
+      <option *ngFor="let item of [].constructor(totalSamples); let i = index" [value]="i">
+        Sample {{ i }}
+      </option>
+    </select>
+  </div>
+
+  <div class="chart-card">
+    <div *ngIf="loading" class="message">Loading EEG signals...</div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div class="chart-container" [hidden]="loading || !!errorMessage">
+      <canvas #eegCanvas></canvas>
+    </div>
+  </div>
+
+  <div class="channel-card">
+    <h2>Channel Information</h2>
+
+    <div class="channel-list">
+      <div>
+        <span class="dot c3"></span>
+        <strong>C3</strong>
+        <span>Left motor cortex region</span>
+      </div>
+
+      <div>
+        <span class="dot cz"></span>
+        <strong>Cz</strong>
+        <span>Central region</span>
+      </div>
+
+      <div>
+        <span class="dot c4"></span>
+        <strong>C4</strong>
+        <span>Right motor cortex region</span>
+      </div>
+    </div>
+  </div>
+</section>

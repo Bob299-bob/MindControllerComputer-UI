@@ -1,0 +1,64 @@
+<section class="dashboard">
+  <div class="page-heading">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Brain Computer Interface - System Overview</p>
+    </div>
+
+    <button (click)="loadDashboard()" [disabled]="loading">
+      {{ loading ? 'Checking...' : 'Refresh Status' }}
+    </button>
+  </div>
+
+  <p class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </p>
+
+  <div class="status-grid">
+    <div class="status-card">
+      <h3>Backend Status</h3>
+      <p
+        class="status-value"
+        [class.success]="backendStatus === 'Running'"
+        [class.danger]="backendStatus === 'Not Connected'"
+      >
+        {{ backendStatus }}
+      </p>
+      <span>FastAPI server connection</span>
+    </div>
+
+    <div class="status-card">
+      <h3>AI Model</h3>
+      <p class="status-value" [class.success]="modelTrained" [class.danger]="!modelTrained">
+        {{ modelTrained ? 'Trained' : 'Not Trained' }}
+      </p>
+      <span>EEG classification model</span>
+    </div>
+
+    <div class="status-card">
+      <h3>EEG Hardware</h3>
+      <p
+        class="status-value"
+        [class.success]="hardwareConnected"
+        [class.danger]="!hardwareConnected"
+      >
+        {{ hardwareConnected ? 'Connected' : 'Not Connected' }}
+      </p>
+      <span>Physical EEG device connection</span>
+    </div>
+  </div>
+
+  <div class="information-card">
+    <h2>About This Project</h2>
+    <p>
+      This educational prototype uses recorded EEG data from the PhysioNet dataset to classify
+      left-hand and right-hand motor imagery patterns.
+    </p>
+    <p>The AI model processes EEG signals and predicts the corresponding hand movement category.</p>
+  </div>
+
+  <div class="information-card">
+    <h2>Data Source</h2>
+    <p>PhysioNet Public EEG Dataset</p>
+  </div>
+</section>
