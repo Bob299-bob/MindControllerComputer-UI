@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class BciService {
-  private apiUrl = 'http://127.0.0.1:8000';
+  private apiUrl = 'https://mind-controlled-computer-api.onrender.com';
 
   constructor(private http: HttpClient) {}
 
